@@ -6,11 +6,6 @@ Built for a routine stock check of stacked pipes and tubes, photographed straigh
 
 It is already trained — it learns nothing from your photos (**no training**).
 
-![Example result: 134 ends found, 131 green, 3 red](docs/example-result.jpg)
-
-*Example: 134 ends found — 131 green, 3 red. The two square tubes on the left and the
-one oversized pipe at the top are marked red; everything else is green.*
-
 ---
 
 ## ⚠️ First: get the model weights (not in git)
@@ -103,16 +98,6 @@ Then:
 It writes `marks.json` (every end, its shape, colour and reason) and `marked.jpg`.
 `expected` is `round`, `square` or `rect` (leave it out to use the most common shape);
 `sizeLimit` is the % that counts as red (leave it out to skip the size check).
-
-## Limitations
-
-- An end the model does not find gets **no mark**, so an odd one can be missed.
-- The size check needs a **close, straight-on** photo. A small push seen from far away or
-  from the side is missed.
-- **Pushed inside vs. genuinely smaller** cannot be told apart from a single photo.
-- Size is not judged for ends cut by the photo edge, partly hidden, or very small.
-
-More test results and limits: `PLAN.md` sections 10–14.
 
 ## Status
 
