@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "Pipe Inspection",
+    "slug": "pipe-inspection",
+    "scheme": "pipeinspection",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "ios": { "supportsTablet": true, "bundleIdentifier": "com.example.pipeinspection" },
+    "android": { "package": "com.example.pipeinspection" },
+    "plugins": [
+      "expo-router",
+      "expo-status-bar",
+      "@react-native-community/datetimepicker",
+      ["expo-camera", { "cameraPermission": "Pipe Inspection uses the camera to photograph the pipes", "recordAudioAndroid": false, "barcodeScannerEnabled": false }],
+      ["expo-build-properties", { "android": { "usesCleartextTraffic": true } }]
+    ]
+  }
+}

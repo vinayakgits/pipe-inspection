@@ -1,0 +1,29 @@
+{
+  "task": "anomalies",
+  "file": "model.py",
+  "label": "Pipe inspection",
+  "chart": "radar",
+  "about": "Marks the pipe ends in a photo: green when all similar, red when the shape or the size is different.",
+  "explain": "Finds each pipe end in a photo and its shape (round, square, rectangle), then marks the ends that are not the expected shape (or, when none is given, not the most common one), and the ends that look bigger or smaller than the others. Already trained: it learns nothing from your photos.",
+  "goodFor": "A photo of a stack of pipes or tubes, taken straight at the ends.",
+  "notFor": "Photos taken from far at the side, or stacks of many different sizes: the size is then not checked, or can be wrong. A pipe pushed inside cannot be told from a smaller pipe.",
+  "python": ">=3.12,<3.15",
+  "inputs": [
+    { "key": "threshold", "label": "How sure the model must be (0 to 1)", "kind": "number", "default": 0.6, "use": ["predict"] },
+    { "key": "expected", "label": "Expected shape", "about": "Empty: the most common shape in the photo.", "kind": "choice", "options": ["round", "square", "rect"], "use": ["predict"] },
+    { "key": "sizeLimit", "label": "Red when the size is off by (%)", "about": "1 to 100. Empty: the size is not checked. The app sends 10.", "kind": "number", "use": ["predict"] },
+    { "key": "targetSize", "label": "Target size (mm)", "about": "Only used to say a size in mm in the reason.", "kind": "number", "use": ["predict"] }
+  ],
+  "outputs": [
+    { "key": "number", "label": "Number", "of": "number" },
+    { "key": "shape", "label": "Shape", "of": "text" },
+    { "key": "colour", "label": "Colour", "of": "text" },
+    { "key": "reason", "label": "Reason", "of": "text" }
+  ],
+  "steps": {
+    "train": { "timeLimitMinutes": 1 },
+    "predict": { "timeLimitMinutes": 5 },
+    "draw": { "timeLimitMinutes": 1 },
+    "check": { "timeLimitMinutes": 2 }
+  }
+}

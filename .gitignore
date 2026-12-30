@@ -1,0 +1,7 @@
+# Python virtual environment (large; recreate from model/requirements.txt).
+.venv/
+# The model files are too big for GitHub (one is over 100 MB). PLAN.md section 5 says where to copy them from.
+model/weights/*.onnx
+__pycache__/
+# Photos by other people from the internet; some licences do not allow commercial use. sources.json stays in git.
+test_photos/internet/*.jpg

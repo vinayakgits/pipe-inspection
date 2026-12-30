@@ -1,0 +1,116 @@
+{
+  "kind": "xeplr-screen",
+  "version": 1,
+  "id": "pipe_mark_check",
+  "name": "Check one pipe",
+  "units": "fraction",
+  "aspect": 1,
+  "width": 400,
+  "layout": "flow",
+  "nodes": [
+    {
+      "id": "one",
+      "type": "list",
+      "x": 0.04,
+      "y": 0.03,
+      "w": 0.92,
+      "h": 0.6,
+      "z": 1,
+      "props": {
+        "title": "",
+        "rowsFrom": "markPicture",
+        "layout": "cards",
+        "actions": [],
+        "columns": [
+          {
+            "field": "title",
+            "label": "Pipe",
+            "badges": [
+              {
+                "field": "isRed",
+                "label": "Red",
+                "tone": "danger"
+              },
+              {
+                "field": "isGreen",
+                "label": "Green",
+                "tone": "success"
+              }
+            ]
+          },
+          {
+            "field": "photo",
+            "label": "Picture",
+            "display": "items",
+            "sortable": false
+          },
+          {
+            "field": "answerText",
+            "label": "Your answer:"
+          }
+        ]
+      }
+    },
+    {
+      "id": "answer",
+      "type": "buttons",
+      "x": 0.04,
+      "y": 0.65,
+      "w": 0.92,
+      "h": 0.1,
+      "z": 2,
+      "props": {
+        "title": "Is this colour right?",
+        "buttons": [
+          {
+            "id": "correct",
+            "label": "Correct",
+            "action": "answerPipeMark",
+            "params": {
+              "answer": "correct"
+            },
+            "variant": "primary",
+            "when": [
+              {
+                "field": "locked",
+                "op": "neq",
+                "value": true
+              }
+            ],
+            "pressedWhen": [
+              {
+                "field": "answer",
+                "op": "eq",
+                "value": "correct"
+              }
+            ]
+          },
+          {
+            "id": "wrong",
+            "label": "Wrong",
+            "action": "answerPipeMark",
+            "params": {
+              "answer": "wrong"
+            },
+            "variant": "danger",
+            "when": [
+              {
+                "field": "locked",
+                "op": "neq",
+                "value": true
+              }
+            ],
+            "pressedWhen": [
+              {
+                "field": "answer",
+                "op": "eq",
+                "value": "wrong"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "source": "pipe_marks"
+}

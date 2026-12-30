@@ -1,0 +1,502 @@
+{
+  "kind": "xeplr-screen",
+  "version": 1,
+  "id": "pipe_case_edit",
+  "name": "Pipe inspection",
+  "units": "fraction",
+  "aspect": 1,
+  "width": 640,
+  "layout": "flow",
+  "nodes": [
+    {
+      "id": "steps",
+      "type": "stepper",
+      "x": 0.04,
+      "y": 0.03,
+      "w": 0.92,
+      "h": 0.1,
+      "z": 1,
+      "props": {
+        "steps": [
+          {
+            "key": "details",
+            "label": "1. Details"
+          },
+          {
+            "key": "photo",
+            "label": "2. Photo"
+          }
+        ]
+      }
+    },
+    {
+      "id": "name",
+      "type": "text",
+      "x": 0.04,
+      "y": 0.15,
+      "w": 0.92,
+      "h": 0.1,
+      "z": 2,
+      "step": {
+        "of": "steps",
+        "index": 0
+      },
+      "props": {
+        "name": "name",
+        "label": "Case name",
+        "placeholder": "Empty = today's date and time",
+        "validation": {
+          "maxLength": 120
+        }
+      }
+    },
+    {
+      "id": "location",
+      "type": "text",
+      "x": 0.04,
+      "y": 0.27,
+      "w": 0.92,
+      "h": 0.1,
+      "z": 3,
+      "step": {
+        "of": "steps",
+        "index": 0
+      },
+      "props": {
+        "name": "location",
+        "label": "Location",
+        "placeholder": "e.g. Yard A, stack 3",
+        "validation": {
+          "maxLength": 120
+        }
+      }
+    },
+    {
+      "id": "expectedShape",
+      "type": "radio",
+      "x": 0.04,
+      "y": 0.39,
+      "w": 0.92,
+      "h": 0.1,
+      "z": 4,
+      "step": {
+        "of": "steps",
+        "index": 0
+      },
+      "props": {
+        "name": "expectedShape",
+        "label": "Expected shape",
+        "layout": "horizontal",
+        "data": {
+          "source": "static",
+          "options": [
+            {
+              "id": "round",
+              "name": "Round"
+            },
+            {
+              "id": "square",
+              "name": "Square"
+            },
+            {
+              "id": "rect",
+              "name": "Rectangle"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "targetSize",
+      "type": "number",
+      "x": 0.04,
+      "y": 0.51,
+      "w": 0.92,
+      "h": 0.1,
+      "z": 5,
+      "step": {
+        "of": "steps",
+        "index": 0
+      },
+      "props": {
+        "name": "targetSize",
+        "label": "Target size (mm)",
+        "placeholder": "e.g. 50",
+        "validation": {
+          "min": 0
+        }
+      }
+    },
+    {
+      "id": "sizeCheck",
+      "type": "radio",
+      "x": 0.04,
+      "y": 0.63,
+      "w": 0.92,
+      "h": 0.1,
+      "z": 6,
+      "step": {
+        "of": "steps",
+        "index": 0
+      },
+      "props": {
+        "name": "sizeCheck",
+        "label": "Size difference that is red (empty = 10%)",
+        "layout": "horizontal",
+        "data": {
+          "source": "static",
+          "options": [
+            {
+              "id": "10",
+              "name": "10%"
+            },
+            {
+              "id": "15",
+              "name": "15%"
+            },
+            {
+              "id": "20",
+              "name": "20%"
+            },
+            {
+              "id": "off",
+              "name": "Do not check"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "notes",
+      "type": "textarea",
+      "x": 0.04,
+      "y": 0.75,
+      "w": 0.92,
+      "h": 0.15,
+      "z": 7,
+      "step": {
+        "of": "steps",
+        "index": 0
+      },
+      "props": {
+        "name": "notes",
+        "label": "Notes",
+        "validation": {
+          "maxLength": 1000
+        }
+      }
+    },
+    {
+      "id": "tip",
+      "type": "label",
+      "x": 0.04,
+      "y": 0.92,
+      "w": 0.92,
+      "h": 0.1,
+      "z": 8,
+      "step": {
+        "of": "steps",
+        "index": 1
+      },
+      "props": {
+        "text": "Stand straight in front of the pipe ends. Keep the whole stack in the photo.",
+        "variant": "text"
+      }
+    },
+    {
+      "id": "photo",
+      "type": "file",
+      "x": 0.04,
+      "y": 1.04,
+      "w": 0.92,
+      "h": 0.15,
+      "z": 9,
+      "step": {
+        "of": "steps",
+        "index": 1
+      },
+      "props": {
+        "name": "photo",
+        "label": "Photo",
+        "accept": ".jpg,.jpeg,.png",
+        "maxSize": 25,
+        "source": "camera"
+      }
+    },
+    {
+      "id": "after",
+      "type": "label",
+      "x": 0.04,
+      "y": 1.21,
+      "w": 0.92,
+      "h": 0.1,
+      "z": 10,
+      "step": {
+        "of": "steps",
+        "index": 1
+      },
+      "props": {
+        "text": "Then press Save. Finding the pipes takes up to a minute: please wait.",
+        "variant": "text"
+      }
+    },
+    {
+      "id": "status",
+      "type": "text",
+      "x": 0.04,
+      "y": 1.33,
+      "w": 0.92,
+      "h": 0.1,
+      "z": 11,
+      "props": {
+        "name": "status",
+        "label": "status",
+        "hidden": true
+      }
+    },
+    {
+      "id": "checkState",
+      "type": "text",
+      "x": 0.04,
+      "y": 1.45,
+      "w": 0.92,
+      "h": 0.1,
+      "z": 12,
+      "props": {
+        "name": "checkState",
+        "label": "checkState",
+        "hidden": true
+      }
+    },
+    {
+      "id": "checkNote",
+      "type": "text",
+      "x": 0.04,
+      "y": 1.57,
+      "w": 0.92,
+      "h": 0.1,
+      "z": 13,
+      "props": {
+        "name": "checkNote",
+        "label": "checkNote",
+        "hidden": true
+      }
+    },
+    {
+      "id": "mainShape",
+      "type": "text",
+      "x": 0.04,
+      "y": 1.69,
+      "w": 0.92,
+      "h": 0.1,
+      "z": 14,
+      "props": {
+        "name": "mainShape",
+        "label": "mainShape",
+        "hidden": true
+      }
+    },
+    {
+      "id": "markedPhoto",
+      "type": "text",
+      "x": 0.04,
+      "y": 1.81,
+      "w": 0.92,
+      "h": 0.1,
+      "z": 15,
+      "props": {
+        "name": "markedPhoto",
+        "label": "markedPhoto",
+        "hidden": true
+      }
+    },
+    {
+      "id": "createdByName",
+      "type": "text",
+      "x": 0.04,
+      "y": 1.93,
+      "w": 0.92,
+      "h": 0.1,
+      "z": 16,
+      "props": {
+        "name": "createdByName",
+        "label": "createdByName",
+        "hidden": true
+      }
+    },
+    {
+      "id": "closedByName",
+      "type": "text",
+      "x": 0.04,
+      "y": 2.05,
+      "w": 0.92,
+      "h": 0.1,
+      "z": 17,
+      "props": {
+        "name": "closedByName",
+        "label": "closedByName",
+        "hidden": true
+      }
+    },
+    {
+      "id": "total",
+      "type": "number",
+      "x": 0.04,
+      "y": 2.17,
+      "w": 0.92,
+      "h": 0.1,
+      "z": 18,
+      "props": {
+        "name": "total",
+        "label": "total",
+        "hidden": true
+      }
+    },
+    {
+      "id": "redLeft",
+      "type": "number",
+      "x": 0.04,
+      "y": 2.29,
+      "w": 0.92,
+      "h": 0.1,
+      "z": 19,
+      "props": {
+        "name": "redLeft",
+        "label": "redLeft",
+        "hidden": true
+      }
+    },
+    {
+      "id": "redCount",
+      "type": "number",
+      "x": 0.04,
+      "y": 2.41,
+      "w": 0.92,
+      "h": 0.1,
+      "z": 20,
+      "props": {
+        "name": "redCount",
+        "label": "redCount",
+        "hidden": true
+      }
+    },
+    {
+      "id": "greenCount",
+      "type": "number",
+      "x": 0.04,
+      "y": 2.53,
+      "w": 0.92,
+      "h": 0.1,
+      "z": 21,
+      "props": {
+        "name": "greenCount",
+        "label": "greenCount",
+        "hidden": true
+      }
+    },
+    {
+      "id": "closedAt",
+      "type": "datetime",
+      "x": 0.04,
+      "y": 2.65,
+      "w": 0.92,
+      "h": 0.1,
+      "z": 22,
+      "props": {
+        "name": "closedAt",
+        "label": "closedAt",
+        "hidden": true
+      }
+    },
+    {
+      "id": "checkedShape",
+      "type": "text",
+      "x": 0.04,
+      "y": 2.77,
+      "w": 0.92,
+      "h": 0.1,
+      "z": 23,
+      "props": {
+        "name": "checkedShape",
+        "label": "checkedShape",
+        "hidden": true
+      }
+    },
+    {
+      "id": "checkedWith",
+      "type": "text",
+      "x": 0.04,
+      "y": 2.89,
+      "w": 0.92,
+      "h": 0.1,
+      "z": 24,
+      "props": {
+        "name": "checkedWith",
+        "label": "checkedWith",
+        "hidden": true
+      }
+    },
+    {
+      "id": "sizeNote",
+      "type": "text",
+      "x": 0.04,
+      "y": 3.01,
+      "w": 0.92,
+      "h": 0.1,
+      "z": 25,
+      "props": {
+        "name": "sizeNote",
+        "label": "sizeNote",
+        "hidden": true
+      }
+    },
+    {
+      "id": "plainPhoto",
+      "type": "text",
+      "x": 0.04,
+      "y": 3.13,
+      "w": 0.92,
+      "h": 0.1,
+      "z": 26,
+      "props": {
+        "name": "plainPhoto",
+        "label": "plainPhoto",
+        "hidden": true
+      }
+    },
+    {
+      "id": "imageWidth",
+      "type": "number",
+      "x": 0.04,
+      "y": 3.25,
+      "w": 0.92,
+      "h": 0.1,
+      "z": 27,
+      "props": {
+        "name": "imageWidth",
+        "label": "imageWidth",
+        "hidden": true
+      }
+    },
+    {
+      "id": "imageHeight",
+      "type": "number",
+      "x": 0.04,
+      "y": 3.37,
+      "w": 0.92,
+      "h": 0.1,
+      "z": 28,
+      "props": {
+        "name": "imageHeight",
+        "label": "imageHeight",
+        "hidden": true
+      }
+    }
+  ],
+  "source": "pipe_cases",
+  "events": {
+    "beforeSave": "keepCaseResults",
+    "afterSave": "checkCasePhoto",
+    "beforeDelete": "keepClosedCase"
+  }
+}

@@ -1,0 +1,220 @@
+{
+  "kind": "xeplr-screen",
+  "version": 1,
+  "id": "pipe_case_view",
+  "name": "Inspection result",
+  "units": "fraction",
+  "aspect": 1,
+  "width": 640,
+  "layout": "flow",
+  "nodes": [
+    {
+      "id": "summary",
+      "type": "details",
+      "x": 0.04,
+      "y": 0.03,
+      "w": 0.92,
+      "h": 0.1,
+      "z": 1,
+      "props": {
+        "title": "",
+        "detailsFrom": "caseSummary",
+        "columns": 1
+      }
+    },
+    {
+      "id": "picture",
+      "type": "list",
+      "x": 0.04,
+      "y": 0.15,
+      "w": 0.92,
+      "h": 0.6,
+      "z": 2,
+      "props": {
+        "title": "",
+        "rowsFrom": "casePicture",
+        "layout": "cards",
+        "actions": [],
+        "empty": "No marked photo yet.",
+        "columns": [
+          {
+            "field": "title",
+            "label": "Photo"
+          },
+          {
+            "field": "photo",
+            "label": "Photo",
+            "display": "items",
+            "sortable": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "marks",
+      "type": "list",
+      "x": 0.04,
+      "y": 0.77,
+      "w": 0.92,
+      "h": 0.8,
+      "z": 3,
+      "props": {
+        "title": "Tap a pipe to answer",
+        "rowsFrom": "caseMarks",
+        "actions": [],
+        "editScreen": "pipe_mark_check",
+        "openIn": "popup",
+        "rowOpen": true,
+        "pageSize": 20,
+        "empty": "Nothing here.",
+        "filters": [
+          {
+            "key": "all",
+            "label": "All"
+          },
+          {
+            "key": "red",
+            "label": "Red"
+          },
+          {
+            "key": "green",
+            "label": "Green"
+          },
+          {
+            "key": "wrong",
+            "label": "Marked wrong"
+          }
+        ],
+        "columns": [
+          {
+            "field": "number",
+            "label": "Pipe",
+            "text": "numberText",
+            "sub": "shapeText"
+          },
+          {
+            "field": "crop",
+            "label": "Picture",
+            "display": "images",
+            "sortable": false
+          },
+          {
+            "field": "colour",
+            "label": "Colour",
+            "text": "colourText",
+            "display": "chip",
+            "toneFrom": "colourTone"
+          },
+          {
+            "field": "answer",
+            "label": "Answer",
+            "text": "answerText",
+            "display": "chip",
+            "toneFrom": "answerTone"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ways",
+      "type": "buttons",
+      "x": 0.04,
+      "y": 1.59,
+      "w": 0.92,
+      "h": 0.1,
+      "z": 4,
+      "props": {
+        "title": "",
+        "buttons": [
+          {
+            "id": "reds",
+            "label": "All reds are correct",
+            "action": "answerAllReds",
+            "when": [
+              {
+                "field": "status",
+                "op": "eq",
+                "value": "pending"
+              },
+              {
+                "field": "checkState",
+                "op": "eq",
+                "value": "done"
+              },
+              {
+                "field": "redLeft",
+                "op": "gt",
+                "value": 0
+              }
+            ],
+            "ask": {
+              "title": "Are all the reds correct?",
+              "message": "Every red pipe you have not answered yet is saved as correct: it really is wrong for this case. You can still open one and change its answer until the case is closed."
+            }
+          },
+          {
+            "id": "close",
+            "label": "I checked all, close case",
+            "action": "closePipeCase",
+            "variant": "primary",
+            "when": [
+              {
+                "field": "status",
+                "op": "eq",
+                "value": "pending"
+              },
+              {
+                "field": "checkState",
+                "op": "eq",
+                "value": "done"
+              },
+              {
+                "field": "total",
+                "op": "gt",
+                "value": 0
+              }
+            ],
+            "disabledWhen": [
+              {
+                "field": "redLeft",
+                "op": "gt",
+                "value": 0
+              }
+            ],
+            "ask": {
+              "title": "Close this case?",
+              "message": "Every pipe you did not mark wrong is saved as correct. A closed case cannot be changed."
+            }
+          },
+          {
+            "id": "again",
+            "label": "Change details or photo",
+            "opens": "pipe_case_edit",
+            "when": [
+              {
+                "field": "status",
+                "op": "eq",
+                "value": "pending"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "facts",
+      "type": "details",
+      "x": 0.04,
+      "y": 1.71,
+      "w": 0.92,
+      "h": 0.1,
+      "z": 5,
+      "props": {
+        "title": "Details",
+        "detailsFrom": "caseFacts",
+        "columns": 1
+      }
+    }
+  ],
+  "source": "pipe_cases"
+}

@@ -1,0 +1,24 @@
+{
+  "model": "RF-DETR nano",
+  "licence": "Apache-2.0",
+  "resolution": 384,
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "threshold": 0.6,
+  "threshold_why": "best F1 on the 3-shape test (training/evaluate_shapes.py, 2026-12-14); round F1 0.946 at 0.6",
+  "checkpoint": "training\\runs\\shapes\\checkpoint_best_total.pth",
+  "trained_on": "training/DATASETS.md (3-shape dataset, prepare_shapes.py)",
+  "classes": [
+    "round_pipe",
+    "square_tube",
+    "rect_tube"
+  ]
+}

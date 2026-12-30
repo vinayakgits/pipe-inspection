@@ -1,0 +1,269 @@
+{
+  "kind": "xeplr-screen",
+  "version": 1,
+  "id": "pipe_mark_edit",
+  "name": "Pipe mark (made by the program)",
+  "units": "fraction",
+  "aspect": 1,
+  "width": 640,
+  "layout": "flow",
+  "nodes": [
+    {
+      "id": "caseId",
+      "type": "text",
+      "x": 0.04,
+      "y": 0.03,
+      "w": 0.92,
+      "h": 0.1,
+      "z": 1,
+      "props": {
+        "name": "caseId",
+        "label": "Case",
+        "required": true
+      }
+    },
+    {
+      "id": "number",
+      "type": "number",
+      "x": 0.04,
+      "y": 0.15,
+      "w": 0.92,
+      "h": 0.1,
+      "z": 2,
+      "props": {
+        "name": "number",
+        "label": "Number"
+      }
+    },
+    {
+      "id": "shape",
+      "type": "text",
+      "x": 0.04,
+      "y": 0.27,
+      "w": 0.92,
+      "h": 0.1,
+      "z": 3,
+      "props": {
+        "name": "shape",
+        "label": "Shape"
+      }
+    },
+    {
+      "id": "colour",
+      "type": "text",
+      "x": 0.04,
+      "y": 0.39,
+      "w": 0.92,
+      "h": 0.1,
+      "z": 4,
+      "props": {
+        "name": "colour",
+        "label": "Colour"
+      }
+    },
+    {
+      "id": "firstColour",
+      "type": "text",
+      "x": 0.04,
+      "y": 0.51,
+      "w": 0.92,
+      "h": 0.1,
+      "z": 5,
+      "props": {
+        "name": "firstColour",
+        "label": "Program's first colour"
+      }
+    },
+    {
+      "id": "reason",
+      "type": "text",
+      "x": 0.04,
+      "y": 0.63,
+      "w": 0.92,
+      "h": 0.1,
+      "z": 6,
+      "props": {
+        "name": "reason",
+        "label": "Reason",
+        "validation": {
+          "maxLength": 250
+        }
+      }
+    },
+    {
+      "id": "answer",
+      "type": "text",
+      "x": 0.04,
+      "y": 0.75,
+      "w": 0.92,
+      "h": 0.1,
+      "z": 7,
+      "props": {
+        "name": "answer",
+        "label": "Answer"
+      }
+    },
+    {
+      "id": "answeredBy",
+      "type": "text",
+      "x": 0.04,
+      "y": 0.87,
+      "w": 0.92,
+      "h": 0.1,
+      "z": 8,
+      "props": {
+        "name": "answeredBy",
+        "label": "Answered by"
+      }
+    },
+    {
+      "id": "answeredAt",
+      "type": "datetime",
+      "x": 0.04,
+      "y": 0.99,
+      "w": 0.92,
+      "h": 0.1,
+      "z": 9,
+      "props": {
+        "name": "answeredAt",
+        "label": "Answered at"
+      }
+    },
+    {
+      "id": "locked",
+      "type": "checkbox",
+      "x": 0.04,
+      "y": 1.11,
+      "w": 0.92,
+      "h": 0.1,
+      "z": 10,
+      "props": {
+        "name": "locked",
+        "label": "Case closed"
+      }
+    },
+    {
+      "id": "crop",
+      "type": "text",
+      "x": 0.04,
+      "y": 1.23,
+      "w": 0.92,
+      "h": 0.1,
+      "z": 11,
+      "props": {
+        "name": "crop",
+        "label": "Picture"
+      }
+    },
+    {
+      "id": "cx",
+      "type": "number",
+      "x": 0.04,
+      "y": 1.35,
+      "w": 0.92,
+      "h": 0.1,
+      "z": 12,
+      "props": {
+        "name": "cx",
+        "label": "Centre x"
+      }
+    },
+    {
+      "id": "cy",
+      "type": "number",
+      "x": 0.04,
+      "y": 1.47,
+      "w": 0.92,
+      "h": 0.1,
+      "z": 13,
+      "props": {
+        "name": "cy",
+        "label": "Centre y"
+      }
+    },
+    {
+      "id": "width",
+      "type": "number",
+      "x": 0.04,
+      "y": 1.59,
+      "w": 0.92,
+      "h": 0.1,
+      "z": 14,
+      "props": {
+        "name": "width",
+        "label": "Width"
+      }
+    },
+    {
+      "id": "height",
+      "type": "number",
+      "x": 0.04,
+      "y": 1.71,
+      "w": 0.92,
+      "h": 0.1,
+      "z": 15,
+      "props": {
+        "name": "height",
+        "label": "Height"
+      }
+    },
+    {
+      "id": "angle",
+      "type": "number",
+      "x": 0.04,
+      "y": 1.83,
+      "w": 0.92,
+      "h": 0.1,
+      "z": 16,
+      "props": {
+        "name": "angle",
+        "label": "Angle"
+      }
+    },
+    {
+      "id": "visiblePercent",
+      "type": "number",
+      "x": 0.04,
+      "y": 1.95,
+      "w": 0.92,
+      "h": 0.1,
+      "z": 17,
+      "props": {
+        "name": "visiblePercent",
+        "label": "Visible %"
+      }
+    },
+    {
+      "id": "score",
+      "type": "number",
+      "x": 0.04,
+      "y": 2.07,
+      "w": 0.92,
+      "h": 0.1,
+      "z": 18,
+      "props": {
+        "name": "score",
+        "label": "Score"
+      }
+    },
+    {
+      "id": "sizePercent",
+      "type": "number",
+      "x": 0.04,
+      "y": 2.19,
+      "w": 0.92,
+      "h": 0.1,
+      "z": 19,
+      "props": {
+        "name": "sizePercent",
+        "label": "sizePercent",
+        "hidden": true
+      }
+    }
+  ],
+  "source": "pipe_marks",
+  "events": {
+    "beforeSave": "refuseMarkEdit",
+    "beforeDelete": "refuseMarkEdit2"
+  }
+}
